@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}{{ item.title }}{% endblock %}
+{% block content %}
+<div class="product">
+  {% if item.image %}<img src="{{ item.image }}" alt="">{% endif %}
+  <div class="info">
+    <span class="tag">{{ item.section }}</span>
+    <h1>{{ item.title }}</h1>
+    <p class="price">{{ "%g"|format(item.price) }} ₽</p>
+    <p class="desc">{{ item.description }}</p>
+    <a class="btn order" href="{{ tg_link }}" target="_blank" rel="noopener">Заказать</a>
+    <a class="back" href="{{ url_for('catalog') }}">← Назад в каталог</a>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Админка</h1>
+<a class="btn" href="{{ url_for('admin_add') }}">+ Добавить товар</a>
+{% if items %}
+<table>
+  <tr><th>Название</th><th>Раздел</th><th>Цена</th><th>Действия</th></tr>
+  {% for item in items %}
+  <tr>
+    <td>{{ item.title }}</td>
+    <td>{{ item.section }}</td>
+    <td>{{ "%g"|format(item.price) }} ₽</td>
+    <td class="actions">
+      <a href="{{ url_for('admin_edit', pid=item.id) }}">Изменить</a>
+      <form method="post" action="{{ url_for('admin_delete', pid=item.id) }}"
+            onsubmit="return confirm('Удалить товар?')">
+        <button type="submit">Удалить</button>
+      </form>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+{% else %}
+<p class="empty">Товаров пока нет.</p>
+{% endif %}
+{% endblock %}

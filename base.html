@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Каталог{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header>
+  <a href="{{ url_for('catalog') }}" class="logo">Мой сайт</a>
+  <nav>
+    <a href="{{ url_for('catalog') }}">Каталог</a>
+    {% for s in sections %}
+      <a href="{{ url_for('catalog', section=s) }}">{{ s }}</a>
+    {% endfor %}
+    {% if current_user() %}
+      <a href="{{ url_for('admin') }}">Админка</a>
+      <a href="{{ url_for('logout') }}">Выйти</a>
+    {% else %}
+      <a href="{{ url_for('login') }}">Войти</a>
+    {% endif %}
+  </nav>
+</header>
+<main>
+  {% for m in get_flashed_messages() %}<div class="flash">{{ m }}</div>{% endfor %}
+  {% block content %}{% endblock %}
+</main>
+</body>
+</html>

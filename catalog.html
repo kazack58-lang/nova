@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Каталог</h1>
+<div class="tabs">
+  <a class="{{ 'active' if not active }}" href="{{ url_for('catalog') }}">Все</a>
+  {% for s in sections %}
+    <a class="{{ 'active' if active == s }}" href="{{ url_for('catalog', section=s) }}">{{ s }}</a>
+  {% endfor %}
+</div>
+
+{% if items %}
+<div class="grid">
+  {% for item in items %}
+    <a class="card" href="{{ url_for('product', pid=item.id) }}">
+      {% if item.image %}<img src="{{ item.image }}" alt="">{% else %}<div class="ph"></div>{% endif %}
+      <span class="tag">{{ item.section }}</span>
+      <h3>{{ item.title }}</h3>
+      <p class="price">{{ "%g"|format(item.price) }} ₽</p>
+    </a>
+  {% endfor %}
+</div>
+{% else %}
+<p class="empty">В этом разделе пока пусто.</p>
+{% endif %}
+{% endblock %}
